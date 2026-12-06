@@ -13,11 +13,11 @@ Open `index.html`, find `const COURSES = [` near the bottom, and add an entry:
 {
   status: "live",                // "live" = has a page, "soon" = coming
   badge: "കുട്ടികൾക്ക്",          // optional extra label
-  title: "ക്ലാസ് പരമ്പരയുടെ പേര്",
+  title: "കോഴ്സിന്റെ പേര്",
   ar: "عنوان عربي",              // optional
   teacher: "ഉസ്താദിന്റെ പേര്",     // optional
   text: "ഒരു വരി വിവരണം",
-  tags: ["Quiz", "ക്ലാസ് നോട്ട്", "PDF"],
+  tags: ["Quiz", "കോഴ്സ് നോട്ട്", "PDF"],
   url: "https://arabexinternational.com/<repo>/",
   live: { weekday: 4, time: "20:00", where: "Zoom" }   // optional weekly class (India time, 0 = Sunday)
 }

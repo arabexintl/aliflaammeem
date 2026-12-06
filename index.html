@@ -99,7 +99,8 @@ a.course:hover{border-color:var(--sky);box-shadow:0 10px 30px rgba(0,124,155,.08
 .badge.kid{background:var(--gold-bg);color:#9A6F00}
 .badge.open{background:var(--tint);color:var(--deep)}
 .course .who{margin-left:auto;font-size:.8rem;color:var(--muted)}
-.course h3{font-family:var(--serif);font-size:1.2rem;font-weight:700;line-height:1.45;margin-top:14px}
+.course h3{font-family:var(--serif);font-size:1.2rem;font-weight:700;line-height:1.45}
+.course p{flex:1}
 .course .en{font-family:var(--latin);font-size:.72rem;font-weight:600;letter-spacing:.08em;color:var(--faint);margin-top:2px}
 .course .ar{font-family:var(--ar);font-size:1.15rem;color:var(--gold);direction:rtl;text-align:right;margin-top:2px}
 .course p{color:var(--muted);font-size:.92rem;margin-top:6px;flex:1}
@@ -238,7 +239,7 @@ footer a{color:#B08A3A;font-weight:600;margin-left:4px}
   <section class="s" id="courses">
     <div class="kick">വിഭാഗങ്ങൾ</div>
     <h2>നിങ്ങളുടെ ക്ലാസ് തിരഞ്ഞെടുക്കുക</h2>
-    <p class="sub">ഓരോ ക്ലാസ് പരമ്പരയ്ക്കും സ്വന്തം പേജ്: നോട്ട്, PDF, Quiz, കളികൾ. പുതിയ ക്ലാസ് വരുന്ന മുറയ്ക്ക് ഇവിടെ ചേർക്കും.</p>
+    <p class="sub">കൂടുതൽ വിവരങ്ങൾക്കും ചേരാനും WhatsApp-ൽ ബന്ധപ്പെടുക.</p>
     <div class="courses" id="courseList"></div>
   </section>
 
@@ -283,7 +284,6 @@ footer a{color:#B08A3A;font-weight:600;margin-left:4px}
     <h2 id="join-h">അറിവിന്റെ ഈ യാത്രയിൽ നിങ്ങളും പങ്കുചേരൂ.</h2>
     <div class="ctas">
       <a class="btn pri" href="#courses">ക്ലാസുകൾ കാണുക <svg class="ic" width="18" height="18"><use href="#i-arrow"/></svg></a>
-      <!-- TODO: replace #contact with the academy's WhatsApp / email link -->
       <a class="btn ghost" href="#contact">ഞങ്ങളെ ബന്ധപ്പെടുക</a>
     </div>
     <figure>
@@ -303,42 +303,23 @@ footer a{color:#B08A3A;font-weight:600;margin-left:4px}
 </footer>
 
 <script>
-/* ---- Edit here: academy-wide settings and the list of sections (courses) ---- */
+/* ---- Edit here: academy-wide settings and the list of courses ---- */
 const SITE = {
-  whatsapp: ""   // academy WhatsApp group link; buttons stay hidden while empty
+  whatsapp: "",            // academy WhatsApp group link; top buttons stay hidden while empty
+  contact: "917994889998"  // WhatsApp number for "more details" (country code, no +)
 };
 /*
-  status: "live" (has a study page) | "open" (classes running / joining open, no study page yet) | "soon" (coming)
-  badge: optional extra label   ·   en: optional English name   ·   facts: [label, value] rows
-  live: class times → { days: [0=Sun … 6=Sat], time: "HH:MM" (India time), where }
-  whatsapp: the series' own group link   ·   phone: contact number for this series
+  Each course: title, a short text, and a WhatsApp link for more details.
+  contact: optional number for this course (defaults to SITE.contact)
 */
 const COURSES = [
   {
-    status: "open",
-    badge: "രാത്രി ബാച്ച്",
     title: "അൽ ക്വലം ഇസ്‌ലാമിക് ക്ലാസ് റൂം",
-    en: "AL QALAM ISLAMIC CLASS ROOM",
-    text: "വ്യവസ്ഥാപിതമായി ദീൻ പഠിക്കാൻ: തഫ്സീർ, ഹദീസ്, അക്വീദാ, ഫിഖ്ഹ് എന്നീ 4 വിഷയങ്ങൾ ഉൾക്കൊള്ളിച്ചിട്ടുള്ള സിലബസ്.",
-    tags: ["തഫ്സീർ", "ഹദീസ്", "അക്വീദാ", "ഫിഖ്ഹ്"],
-    facts: [
-      ["ക്ലാസുകൾ", "ആഴ്ചയിൽ 4 ലൈവ് ക്ലാസ് (തിങ്കൾ – വ്യാഴം), 40 മിനിറ്റിന് താഴെ"],
-      ["സമയം", "രാത്രി 8:45 PM · Zoom"],
-      ["പരീക്ഷ", "പഠനം ഗൗരവമായി കാണാനുള്ള പരീക്ഷകൾ"],
-      ["ദൈർഘ്യം", "6 മാസം"],
-      ["ഫീ", "പ്രതിമാസം ₹500"]
-    ],
-    live: { days: [1, 2, 3, 4], time: "20:45", where: "Zoom" },
-    whatsapp: "https://chat.whatsapp.com/FzxhJJ5T8JnCLaw9anvjo3?mode=hq1tcla",
-    phone: "7994889998"
+    text: "തഫ്സീർ, ഹദീസ്, അക്വീദാ, ഫിഖ്ഹ് എന്നീ 4 വിഷയങ്ങളിൽ വ്യവസ്ഥാപിതമായ ദീൻ പഠനം. രാത്രി ബാച്ച്, Zoom വഴി."
   },
   {
-    status: "soon",
-    badge: "കുട്ടികൾക്ക്",
     title: "അൽ-ബുസ്താൻ ഓൺലൈൻ മദ്റസ",
-    ar: "مَدْرَسَةُ الْبُسْتَانِ",
-    text: "കുട്ടികൾക്കായി ക്ലാസ് തിരിച്ചുള്ള ഇസ്‌ലാമിക പഠനം. അഖീദ, ഫിഖ്‌ഹ്, സൂറത്തുകൾ, ഹദീസുകൾ, അദ്കാർ, സീറ, ആദാബ് എന്നിവ ഇതിൽ ഉൾപ്പെടുന്നു.",
-    tags: ["അഖീദ", "ഫിഖ്‌ഹ്", "സീറ", "Quiz"]
+    text: "കുട്ടികൾക്കായി ക്ലാസ് തിരിച്ചുള്ള ഇസ്‌ലാമിക പഠനം: അഖീദ, ഫിഖ്‌ഹ്, സൂറത്തുകൾ, ഹദീസുകൾ, സീറ, ആദാബ്."
   }
 ];
 
@@ -346,47 +327,17 @@ const COURSES = [
 const $ = s => document.querySelector(s);
 ["#waTop", "#waHero"].forEach(id => SITE.whatsapp ? $(id).href = SITE.whatsapp : $(id).remove());
 
-const DAYS = ["ഞായർ", "തിങ്കൾ", "ചൊവ്വ", "ബുധൻ", "വ്യാഴം", "വെള്ളി", "ശനി"];
-function nextClass(l) {
-  // weekday/time are India time (UTC+5:30); work in IST regardless of the phone's zone
-  const now = new Date(Date.now() + 330 * 60000);
-  const [h, m] = l.time.split(":").map(Number);
-  const t = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), h, m));
-  const days = l.days || [l.weekday];
-  const add = Math.min(...days.map(d => {
-    const a = (d - now.getUTCDay() + 7) % 7;
-    return a === 0 && t <= now ? 7 : a;
-  }));
-  const when = add === 0 ? "ഇന്ന്" : add === 1 ? "നാളെ" : DAYS[(now.getUTCDay() + add) % 7];
-  const hh = h % 12 || 12, ap = h < 12 ? "AM" : "PM";
-  return `${when} ${hh}:${String(m).padStart(2, "0")} ${ap}`;
-}
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const waLink = (num, title) => `https://wa.me/${num}?text=${encodeURIComponent(`അസ്സലാമു അലൈക്കും. "${title}" കോഴ്സിനെ കുറിച്ച് കൂടുതൽ അറിയാൻ ആഗ്രഹിക്കുന്നു.`)}`;
 
-$("#courseList").innerHTML = COURSES.map(c => {
-  const live = c.status === "live", open = c.status === "open", soon = !live && !open;
-  const tag = live ? "a" : "div";
-  const attrs = live ? `href="${esc(c.url)}"` : soon ? `aria-disabled="true"` : "";
-  const acts = [
-    c.whatsapp ? `<a class="a1" href="${esc(c.whatsapp)}" target="_blank" rel="noopener"><svg class="ic" width="18" height="18"><use href="#i-wa"/></svg>WhatsApp ഗ്രൂപ്പ്</a>` : "",
-    c.phone ? `<a class="a2" href="tel:+91${esc(c.phone)}"><svg class="ic" width="18" height="18"><use href="#i-call"/></svg>${esc(c.phone)}</a>` : ""
-  ].join("");
-  return `<${tag} class="course${soon ? " off" : ""}" ${attrs}>
-    <div class="top">
-      <span class="badge ${live ? "live" : open ? "open" : "soon"}">${live ? "ലഭ്യമാണ്" : open ? "ചേരാം" : "ഉടൻ"}</span>
-      ${c.badge ? `<span class="badge kid">${esc(c.badge)}</span>` : ""}
-      ${c.teacher ? `<span class="who">${esc(c.teacher)}</span>` : ""}
-    </div>
+$("#courseList").innerHTML = COURSES.map(c => `<div class="course">
     <h3>${esc(c.title)}</h3>
-    ${c.en ? `<div class="en">${esc(c.en)}</div>` : ""}
-    ${c.ar ? `<div class="ar" lang="ar">${esc(c.ar)}</div>` : ""}
     <p>${esc(c.text)}</p>
-    <div class="tags">${(c.tags || []).map(t => `<span>${esc(t)}</span>`).join("")}</div>
-    ${c.facts ? `<ul class="facts">${c.facts.map(([k, v]) => `<li><span>${esc(k)}</span><b>${esc(v)}</b></li>`).join("")}</ul>` : ""}
-    ${!soon && c.live ? `<div class="livebox"><span class="dot"></span><span>അടുത്ത ക്ലാസ്: <b>${nextClass(c.live)}</b> · ${esc(c.live.where)}</span></div>` : ""}
-    ${live ? `<div class="go">തുറക്കാം <svg class="ic" width="18" height="18"><use href="#i-arrow"/></svg></div>` : open ? (acts ? `<div class="acts">${acts}</div>` : "") : `<div class="go">ഉടൻ വരുന്നു</div>`}
-  </${tag}>`;
-}).join("");
+    <div class="acts"><a class="a1" href="${esc(waLink(c.contact || SITE.contact, c.title))}" target="_blank" rel="noopener"><svg class="ic" width="18" height="18"><use href="#i-wa"/></svg>കൂടുതൽ വിവരങ്ങൾക്ക് WhatsApp</a></div>
+  </div>`).join("");
+
+const contactBtn = document.querySelector('a[href="#contact"]');
+if (contactBtn && SITE.contact) { contactBtn.href = `https://wa.me/${SITE.contact}`; contactBtn.target = "_blank"; contactBtn.rel = "noopener"; }
 
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 </script>

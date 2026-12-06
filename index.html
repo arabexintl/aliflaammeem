@@ -169,7 +169,6 @@ footer a{color:var(--deep);font-weight:600}
     <nav aria-label="Sections">
       <a href="#courses">വിഭാഗങ്ങൾ</a>
       <a href="#features">എന്തൊക്കെ</a>
-      <a href="#how">എങ്ങനെ</a>
     </nav>
     <a class="wa" id="waTop" href="#" target="_blank" rel="noopener"><svg class="ic" width="18" height="18"><use href="#i-wa"/></svg>ഗ്രൂപ്പ്</a>
   </div>
@@ -216,24 +215,6 @@ footer a{color:var(--deep);font-weight:600}
     </div>
   </section>
 
-  <section class="s" id="how">
-    <div class="kick">എങ്ങനെ</div>
-    <h2>ഒരു ഓഡിയോ ക്ലാസിൽ നിന്ന് പൂർണ്ണ പഠന പേജിലേക്ക്</h2>
-    <ol class="steps">
-      <li><h4>ക്ലാസ് നടക്കുന്നു</h4><p>ഉസ്താദ് പതിവു പോലെ ക്ലാസ് എടുക്കുന്നു — Zoom ആയാലും നേരിട്ടായാലും.</p></li>
-      <li><h4>ഓഡിയോ അയക്കുന്നു</h4><p>ക്ലാസിന്റെ ഓഡിയോ ഗ്രൂപ്പിലോ നേരിട്ടോ അയച്ചാൽ മതി.</p></li>
-      <li><h4>നോട്ടും Quiz-ഉം തയ്യാർ</h4><p>ക്ലാസിൽ പറഞ്ഞതിൽ നിന്ന് മാത്രം നോട്ട്, PDF, ചോദ്യങ്ങൾ തയ്യാറാക്കുന്നു.</p></li>
-      <li><h4>പഠിതാക്കൾ പരിശീലിക്കുന്നു</h4><p>ലിങ്ക് തുറന്ന് വായിക്കാം, കളിക്കാം, സ്കോർ WhatsApp-ൽ ഷെയർ ചെയ്യാം.</p></li>
-    </ol>
-  </section>
-
-  <div class="band">
-    <div>
-      <h2>ഉസ്താദുമാർക്ക്: നിങ്ങളുടെ ക്ലാസും ഇങ്ങനെ</h2>
-      <p>ഒരു ക്ലാസ് ഓഡിയോ അയച്ചു നോക്കൂ. അതിന്റെ നോട്ടും Quiz-ഉം ഇവിടെ ഒരു പുതിയ വിഭാഗമായി ചേർക്കാം, ഇൻ ഷാ അല്ലാഹ്.</p>
-    </div>
-    <a class="btn pri" id="waBand" href="#" target="_blank" rel="noopener"><svg class="ic" width="18" height="18"><use href="#i-mic"/></svg>ഓഡിയോ അയക്കാം</a>
-  </div>
 </main>
 
 <footer>
@@ -265,7 +246,7 @@ const COURSES = [
 
 /* ---- rendering ---- */
 const $ = s => document.querySelector(s);
-["#waTop", "#waHero", "#waBand"].forEach(id => SITE.whatsapp ? $(id).href = SITE.whatsapp : $(id).remove());
+["#waTop", "#waHero"].forEach(id => SITE.whatsapp ? $(id).href = SITE.whatsapp : $(id).remove());
 
 const DAYS = ["ഞായർ", "തിങ്കൾ", "ചൊവ്വ", "ബുധൻ", "വ്യാഴം", "വെള്ളി", "ശനി"];
 function nextClass(l) {

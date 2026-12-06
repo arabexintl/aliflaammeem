@@ -26,8 +26,8 @@ Open `index.html`, find `const COURSES = [` near the bottom, and add an entry:
 The WhatsApp group link is `SITE.whatsapp` just above it.
 
 ## Workflow for a new class
-1. Ustad sends the class audio (group or directly).
-2. Notes, PDF and quiz are prepared only from what was said in class, in that series' own repo.
+1. The class transcript is sent in.
+2. Notes, PDF and quiz are prepared only from that transcript, in that series' own repo.
 3. The series appears here as a live section.
 
 ## Files

@@ -32,5 +32,5 @@ The WhatsApp group link is `SITE.whatsapp` just above it.
 
 ## Files
 - `index.html`: the whole page (no build step)
-- `assets/`: logo mark, icons, share image (`og.png`)
+- `assets/`: logo mark, icons, share image (`og-v2.png`; rename to a new version when it changes so WhatsApp refreshes)
 - `manifest.json`, `sw.js`: install on phone / offline

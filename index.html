@@ -246,23 +246,13 @@ footer a{color:var(--deep);font-weight:600}
 <script>
 /* ---- Edit here: academy-wide settings and the list of sections (courses) ---- */
 const SITE = {
-  whatsapp: "https://chat.whatsapp.com/IR4S6w1RYHVBTGMdmb34zv"
+  whatsapp: ""   // academy WhatsApp group link; buttons stay hidden while empty
 };
 /*
   status: "live" (has a page) | "soon" (coming)   ·   badge: optional extra label
   live: weekly class info → { weekday: 0=Sun … 4=Thu, time: "HH:MM" (India time), where }
 */
 const COURSES = [
-  {
-    status: "live",
-    title: "നബി ﷺ യുടെ അബൂബക്ർ (റ)",
-    ar: "أَبُو بَكْرٍ الصِّدِّيقُ رَضِيَ اللهُ عَنْهُ",
-    teacher: "മുജാഹിദ് അൽ ഹികമി",
-    text: "സീറ ക്ലാസ് പരമ്പര: ഓരോ ദർസിന്റെയും നോട്ട്, PDF, Quiz, Weekly Challenge.",
-    tags: ["Quiz", "ക്ലാസ് നോട്ട്", "PDF", "കളികൾ"],
-    url: "https://arabexinternational.com/islamic-quiz/",
-    live: { weekday: 4, time: "20:00", where: "Zoom" }
-  },
   {
     status: "soon",
     badge: "കുട്ടികൾക്ക്",
@@ -275,7 +265,7 @@ const COURSES = [
 
 /* ---- rendering ---- */
 const $ = s => document.querySelector(s);
-["#waTop", "#waHero", "#waBand"].forEach(id => $(id).href = SITE.whatsapp);
+["#waTop", "#waHero", "#waBand"].forEach(id => SITE.whatsapp ? $(id).href = SITE.whatsapp : $(id).remove());
 
 const DAYS = ["ഞായർ", "തിങ്കൾ", "ചൊവ്വ", "ബുധൻ", "വ്യാഴം", "വെള്ളി", "ശനി"];
 function nextClass(l) {

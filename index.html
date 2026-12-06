@@ -12,12 +12,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Sans+Malayalam:wght@400;500;600;700&family=Noto+Serif+Malayalam:wght@500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
 <title>Alif Laam Meem · Academy for Islamic Studies</title>
-<meta name="description" content="അലിഫ് ലാം മീം അക്കാഡമി: ഇസ്‌ലാമിക വിജ്ഞാനത്തിലേക്കുള്ള വിശ്വസ്തമായ വഴി. ഖുർആൻ, ഹദീസ്, ഫിഖ്‌ഹ്, അഖീദ, സീറ, അറബി ഭാഷ എന്നിവ ആധികാരികമായ ഉറവിടങ്ങളിൽ നിന്ന് ലളിതമായി, ചിട്ടയോടെ പഠിക്കാം.">
+<meta name="description" content="അലിഫ് ലാം മീം അക്കാഡമി: ഇസ്‌ലാമിക വിജ്ഞാനത്തിലേക്കുള്ള വിശ്വസ്തമായ വഴി. ഖുർആൻ, ഹദീസ്, ഫിഖ്ഹ്, അഖീദ, സീറ, അറബി ഭാഷ എന്നിവ ആധികാരികമായ ഉറവിടങ്ങളിൽ നിന്ന് ലളിതമായി, ചിട്ടയോടെ പഠിക്കാം.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Alif Laam Meem Academy">
 <meta property="og:title" content="Alif Laam Meem · Academy for Islamic Studies">
-<meta property="og:description" content="ഖുർആൻ, ഹദീസ്, ഫിഖ്‌ഹ്, അഖീദ, സീറ, അറബി ഭാഷ എന്നിവ ആധികാരികമായ ഉറവിടങ്ങളിൽ നിന്ന് ലളിതമായി, ചിട്ടയോടെ പഠിക്കാം.">
-<meta property="og:image" content="https://arabexinternational.com/aliflaammeem/assets/og-v2.png">
+<meta property="og:description" content="ഖുർആൻ, ഹദീസ്, ഫിഖ്ഹ്, അഖീദ, സീറ, അറബി ഭാഷ എന്നിവ ആധികാരികമായ ഉറവിടങ്ങളിൽ നിന്ന് ലളിതമായി, ചിട്ടയോടെ പഠിക്കാം.">
+<meta property="og:image" content="https://arabexinternational.com/aliflaammeem/assets/og-v3.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://arabexinternational.com/aliflaammeem/">
@@ -101,6 +101,15 @@ a.course:hover{border-color:var(--sky);box-shadow:0 10px 30px rgba(0,124,155,.08
 .course .who{margin-left:auto;font-size:.8rem;color:var(--muted)}
 .course .logo{margin:-22px -22px 18px;padding:22px;background:var(--night);border-radius:19px 19px 0 0;display:grid;place-items:center}
 .course .logo img{height:110px;width:auto;display:block}
+.courses.solo{grid-template-columns:1fr}
+@media (min-width:761px){
+  .courses.solo .course{display:grid;grid-template-columns:300px 1fr;grid-template-rows:auto 1fr auto;column-gap:30px;padding:0;overflow:hidden}
+  .courses.solo .logo{grid-row:1/4;margin:0;border-radius:0;padding:28px}
+  .courses.solo .course h3{padding-top:26px;padding-right:26px}
+  .courses.solo .course p{padding-right:26px}
+  .courses.solo .acts{padding:0 26px 26px 0;align-self:end}
+  .courses.solo .acts .a1{flex:0 0 auto;padding-left:22px;padding-right:22px}
+}
 .course h3{font-family:var(--serif);font-size:1.2rem;font-weight:700;line-height:1.45}
 .course p{flex:1}
 .course .en{font-family:var(--latin);font-size:.72rem;font-weight:600;letter-spacing:.08em;color:var(--faint);margin-top:2px}
@@ -161,8 +170,8 @@ a.course:hover{border-color:var(--sky);box-shadow:0 10px 30px rgba(0,124,155,.08
 .join::after{content:"";position:absolute;right:-70px;top:-70px;width:240px;height:240px;opacity:.10;background:url("assets/mark.png") center/contain no-repeat;pointer-events:none}
 .join h2{font-family:var(--serif);font-weight:700;font-size:clamp(1.35rem,3.6vw,1.9rem);line-height:1.4;text-wrap:balance;position:relative}
 .join .ctas{justify-content:center;position:relative}
-.join figure{margin:32px auto 0;padding-top:26px;border-top:1px solid rgba(255,255,255,.1);max-width:40em;position:relative}
-.join blockquote{font-family:var(--ar);font-size:clamp(1.3rem,3.6vw,1.65rem);line-height:2;color:var(--sky)}
+.join figure{margin:32px auto 0;padding-top:26px;border-top:1px solid rgba(255,255,255,.1);max-width:46em;position:relative}
+.join blockquote{font-family:var(--ar);font-size:clamp(1.15rem,3.2vw,1.4rem);line-height:2;color:var(--sky);text-wrap:balance}
 .join .tr{color:#C5D0DA;font-size:.98rem;margin-top:10px}
 .join figcaption{color:#8E9CAA;font-size:.85rem;margin-top:6px}
 @media (max-width:760px){.join{padding:32px 20px;border-radius:20px}.join .ctas .btn{width:100%}}
@@ -213,7 +222,7 @@ footer a{color:#B08A3A;font-weight:600;margin-left:4px}
   <div class="wrap">
     <div>
       <h1>അലിഫ് ലാം മീം അക്കാഡമി: <em>ഇസ്‌ലാമിക വിജ്ഞാനത്തിലേക്കുള്ള വിശ്വസ്തമായ വഴി</em></h1>
-      <p class="lede">ഖുർആൻ, ഹദീസ്, ഫിഖ്‌ഹ്, അഖീദ, സീറ, അറബി ഭാഷ എന്നിവ ആധികാരികമായ ഉറവിടങ്ങളിൽ നിന്ന് ലളിതമായി, ചിട്ടയോടെ പഠിക്കാം.</p>
+      <p class="lede">ഖുർആൻ, ഹദീസ്, ഫിഖ്ഹ്, അഖീദ, സീറ, അറബി ഭാഷ എന്നിവ ആധികാരികമായ ഉറവിടങ്ങളിൽ നിന്ന് ലളിതമായി, ചിട്ടയോടെ പഠിക്കാം.</p>
       <div class="ctas">
         <a class="btn pri" href="#courses">കോഴ്സ് തിരഞ്ഞെടുക്കാം <svg class="ic" width="18" height="18"><use href="#i-arrow"/></svg></a>
         <a class="btn ghost" id="waHero" href="#" target="_blank" rel="noopener"><svg class="ic" width="18" height="18"><use href="#i-wa"/></svg>WhatsApp-ൽ ബന്ധപ്പെടുക</a>
@@ -238,23 +247,11 @@ footer a{color:#B08A3A;font-weight:600;margin-left:4px}
   </section>
 
   <section class="s" id="courses">
-    <div class="kick">കോഴ്സുകൾ</div>
-    <h2>നിങ്ങളുടെ കോഴ്സ് തിരഞ്ഞെടുക്കുക</h2>
+    <h2>ഞങ്ങളുടെ കോഴ്സുകൾ</h2>
     <p class="sub">കൂടുതൽ വിവരങ്ങൾക്കും ചേരാനും WhatsApp-ൽ ബന്ധപ്പെടുക.</p>
     <div class="courses" id="courseList"></div>
   </section>
 
-  <!-- TODO: confirm course list
-       Draft list of the academy's courses. Edit, add or remove <li class="prog"> items below. -->
-  <section class="s" id="programs" aria-labelledby="programs-h">
-    <h2 id="programs-h">ഞങ്ങളുടെ കോഴ്സുകൾ</h2>
-    <ul class="progs">
-      <li class="prog"><div class="fi"><svg class="ic" width="22" height="22"><use href="#i-quran"/></svg></div><h3>ഖുർആൻ പഠനം</h3><p>പാരായണം, തജ്‌വീദ്, ഹിഫ്‌ള്, അർത്ഥം മനസ്സിലാക്കൽ.</p></li>
-      <li class="prog"><div class="fi"><svg class="ic" width="22" height="22"><use href="#i-lang"/></svg></div><h3>അറബി ഭാഷ</h3><p>ഖുർആനും ഇസ്‌ലാമിക ഗ്രന്ഥങ്ങളും നേരിട്ട് മനസ്സിലാക്കാനുള്ള അടിത്തറ.</p></li>
-      <li class="prog"><div class="fi"><svg class="ic" width="22" height="22"><use href="#i-users"/></svg></div><h3>മുതിർന്നവർക്കുള്ള കോഴ്സുകൾ</h3><p>ഹദീസ്, ഫിഖ്‌ഹ്, സീറ, തഫ്സീർ എന്നിവയിൽ പ്രത്യേക സീരീസുകൾ.</p></li>
-    </ul>
-  </section>
-  <!-- /TODO: confirm course list -->
 
   <section class="s" id="why" aria-labelledby="why-h">
     <h2 id="why-h">എന്തുകൊണ്ട് അലിഫ് ലാം മീം?</h2>
@@ -263,7 +260,6 @@ footer a{color:#B08A3A;font-weight:600;margin-left:4px}
       <li><span class="fi"><svg class="ic" width="18" height="18" aria-hidden="true"><use href="#i-check"/></svg></span>പരിചയസമ്പന്നരായ ഉസ്താദുമാർ</li>
       <li><span class="fi"><svg class="ic" width="18" height="18" aria-hidden="true"><use href="#i-check"/></svg></span>മലയാളത്തിൽ ലളിതമായ വിശദീകരണം, ഒപ്പം അറബി മൂലപാഠവും</li>
       <li><span class="fi"><svg class="ic" width="18" height="18" aria-hidden="true"><use href="#i-check"/></svg></span>ലോകത്ത് എവിടെയിരുന്നും ഓൺലൈനായി പഠിക്കാം</li>
-      <li><span class="fi"><svg class="ic" width="18" height="18" aria-hidden="true"><use href="#i-check"/></svg></span>കുട്ടികൾക്ക് ആകർഷകമായ, ചിട്ടയോടെ തയ്യാറാക്കിയ പാഠപുസ്തകങ്ങൾ</li>
     </ul>
   </section>
 
@@ -303,7 +299,7 @@ const COURSES = [
   {
     title: "അൽഖലം ഇസ്‌ലാമിക് കോഴ്സ്",
     logo: "assets/al-qalam-logo.png",
-    text: "തഫ്സീർ, ഹദീസ്, അക്വീദാ, ഫിഖ്ഹ് എന്നീ 4 വിഷയങ്ങളിൽ വ്യവസ്ഥാപിതമായ ദീൻ പഠനം. രാത്രി ബാച്ച്, Zoom വഴി."
+    text: "തഫ്സീർ, ഹദീസ്, അഖീദ, ഫിഖ്ഹ് എന്നീ 4 വിഷയങ്ങളിൽ വ്യവസ്ഥാപിതമായ ദീൻ പഠനം. രാത്രി ബാച്ച്, Zoom വഴി."
   }
 ];
 
@@ -314,6 +310,7 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const waLink = (num, title) => `https://wa.me/${num}?text=${encodeURIComponent(`അസ്സലാമു അലൈക്കും. "${title}" കോഴ്സിനെ കുറിച്ച് കൂടുതൽ അറിയാൻ ആഗ്രഹിക്കുന്നു.`)}`;
 
+$("#courseList").classList.toggle("solo", COURSES.length === 1);
 $("#courseList").innerHTML = COURSES.map(c => `<div class="course">
     ${c.logo ? `<div class="logo"><img src="${esc(c.logo)}" alt="${esc(c.title)}"></div>` : ""}
     <h3>${esc(c.title)}</h3>

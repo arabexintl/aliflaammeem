@@ -25,7 +25,7 @@
 <style>
 /*
   Brief: front door of the Alif Laam Meem academy portal. Malayali learners (adults and parents) on phones.
-  Direction: same calm study-app feel as the Abu Bakr quiz, but in the academy's own colours:
+  Direction: calm study-app feel, in the academy's own colours:
   the logo's near-black, cyan, sky blue and gold. Dark hero carries the logo; everything below is a quiet white page.
 */
 :root{
@@ -135,21 +135,35 @@ a.course:hover{border-color:var(--sky);box-shadow:0 10px 30px rgba(0,124,155,.08
 @media (max-width:860px){.feats{grid-template-columns:1fr 1fr}}
 @media (max-width:540px){.feats{grid-template-columns:1fr}.feat{display:grid;grid-template-columns:44px 1fr;gap:0 14px}.feat h4{margin-top:0}.feat .fi{grid-row:span 2}}
 
-/* how it works */
-.steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:26px;counter-reset:st}
-.steps li{position:relative;padding:20px;border-radius:18px;background:var(--soft)}
-.steps li::before{counter-increment:st;content:counter(st);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--night);color:var(--gold);font-family:var(--latin);font-weight:700}
-.steps h4{font-family:var(--serif);font-weight:700;margin-top:12px;font-size:1.02rem}
-.steps p{color:var(--muted);font-size:.9rem;margin-top:4px}
-@media (max-width:860px){.steps{grid-template-columns:1fr 1fr}}
-@media (max-width:540px){.steps{grid-template-columns:1fr}}
+/* about */
+.about .body{margin-top:14px;max-width:44em}
+.about .body p{font-size:1.02rem;color:#3A4756;margin-top:12px}
+.about .body p:first-child{margin-top:0}
 
-/* teacher band */
-.band{margin:64px 0 0;border-radius:24px;background:var(--night);color:#fff;padding:32px;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;position:relative;overflow:hidden}
-.band::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;opacity:.12;background:url("assets/mark.png") center/contain no-repeat}
-.band h2{font-family:var(--serif);font-size:1.4rem;line-height:1.4}
-.band p{color:#B9C6D2;margin-top:6px;font-size:.95rem;max-width:36em}
-@media (max-width:700px){.band{grid-template-columns:1fr;padding:24px}}
+/* our courses (draft list) */
+.progs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;margin-top:26px;list-style:none}
+.prog{border:1px solid var(--line);border-radius:20px;padding:22px;background:var(--bg)}
+.prog .fi{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--tint);color:var(--deep)}
+.prog:nth-child(2) .fi{background:var(--gold-bg);color:#9A6F00}
+.prog h3{font-family:var(--serif);font-size:1.12rem;font-weight:700;line-height:1.45;margin-top:12px}
+.prog p{color:var(--muted);font-size:.92rem;margin-top:4px}
+
+/* why us */
+.why{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:12px 28px;margin-top:26px}
+.why li{display:flex;align-items:flex-start;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);font-weight:600;font-size:1rem;line-height:1.55}
+.why .fi{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--tint);color:var(--deep);margin-top:-2px}
+@media (max-width:700px){.why{grid-template-columns:1fr;gap:0}}
+
+/* closing call to action */
+.join{margin-top:64px;border-radius:24px;background:var(--night);color:#fff;padding:40px 32px;position:relative;overflow:hidden;text-align:center}
+.join::after{content:"";position:absolute;right:-70px;top:-70px;width:240px;height:240px;opacity:.10;background:url("assets/mark.png") center/contain no-repeat;pointer-events:none}
+.join h2{font-family:var(--serif);font-weight:700;font-size:clamp(1.35rem,3.6vw,1.9rem);line-height:1.4;text-wrap:balance;position:relative}
+.join .ctas{justify-content:center;position:relative}
+.join figure{margin:32px auto 0;padding-top:26px;border-top:1px solid rgba(255,255,255,.1);max-width:40em;position:relative}
+.join blockquote{font-family:var(--ar);font-size:clamp(1.3rem,3.6vw,1.65rem);line-height:2;color:var(--sky)}
+.join .tr{color:#C5D0DA;font-size:.98rem;margin-top:10px}
+.join figcaption{color:#8E9CAA;font-size:.85rem;margin-top:6px}
+@media (max-width:760px){.join{padding:32px 20px;border-radius:20px}.join .ctas .btn{width:100%}}
 
 /* footer */
 footer{margin-top:64px;border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:.85rem}
@@ -173,6 +187,11 @@ footer a{color:#B08A3A;font-weight:600;margin-left:4px}
   <symbol id="i-fire" viewBox="0 0 24 24"><path d="M12 22a7 7 0 0 0 7-7c0-4-3-6-4-9-1.5 2-2 3-3 3 0-2-1-4-3-6 0 4-4 7-4 12a7 7 0 0 0 7 7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></g></symbol>
   <symbol id="i-call" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></g></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-quran" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2Z"/><path d="M12 6v14"/></g></symbol>
+  <symbol id="i-lang" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></g></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></g></symbol>
   <symbol id="i-mic" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></g></symbol>
 </svg>
 
@@ -181,6 +200,7 @@ footer a{color:#B08A3A;font-weight:600;margin-left:4px}
     <img src="assets/mark.png" alt="">
     <div class="bn">Alif Laam <span>Meem</span><small>ACADEMY FOR ISLAMIC STUDIES</small></div>
     <nav aria-label="Sections">
+      <a href="#about">ഞങ്ങളെ കുറിച്ച്</a>
       <a href="#courses">വിഭാഗങ്ങൾ</a>
       <a href="#features">എന്തൊക്കെ</a>
     </nav>
@@ -192,8 +212,8 @@ footer a{color:#B08A3A;font-weight:600;margin-left:4px}
   <div class="wrap">
     <div>
       <div class="salam" lang="ar">السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللهِ</div>
-      <h1>ക്ലാസ് കേട്ടു കഴിഞ്ഞാൽ, <em>പഠനം ഇവിടെ തുടരാം</em></h1>
-      <p class="lede">ഓരോ ക്ലാസിന്റെയും പൂർണ്ണ നോട്ട് വായിക്കാം, PDF ആയി ഡൗൺലോഡ് ചെയ്യാം, ഗെയിം പോലെ Quiz കളിച്ച് പരിശീലിക്കാം — എല്ലാം നിങ്ങളുടെ ഫോണിൽ.</p>
+      <h1>അലിഫ് ലാം മീം അക്കാഡമി: <em>ഇസ്‌ലാമിക വിജ്ഞാനത്തിലേക്കുള്ള വിശ്വസ്തമായ വഴി</em></h1>
+      <p class="lede">ഖുർആൻ, ഹദീസ്, ഫിഖ്‌ഹ്, അഖീദ, സീറ, അറബി ഭാഷ എന്നിവ ആധികാരികമായ ഉറവിടങ്ങളിൽ നിന്ന് ലളിതമായി, ചിട്ടയോടെ പഠിക്കാം.</p>
       <div class="ctas">
         <a class="btn pri" href="#courses">വിഭാഗം തിരഞ്ഞെടുക്കാം <svg class="ic" width="18" height="18"><use href="#i-arrow"/></svg></a>
         <a class="btn ghost" id="waHero" href="#" target="_blank" rel="noopener"><svg class="ic" width="18" height="18"><use href="#i-wa"/></svg>WhatsApp ഗ്രൂപ്പ്</a>
@@ -209,6 +229,14 @@ footer a{color:#B08A3A;font-weight:600;margin-left:4px}
 
 <main class="wrap">
 
+  <section class="s about" id="about" aria-labelledby="about-h">
+    <h2 id="about-h">ഞങ്ങളെ കുറിച്ച്</h2>
+    <div class="body">
+      <p>ഇസ്‌ലാമിക വിജ്ഞാനം എല്ലാവർക്കും എളുപ്പത്തിൽ ലഭ്യമാക്കാനാണ് അലിഫ് ലാം മീം അക്കാഡമി പ്രവർത്തിക്കുന്നത്. കുട്ടികൾ മുതൽ മുതിർന്നവർ വരെ വിവിധ പ്രായക്കാർക്കായി പല കോഴ്സുകൾ അക്കാഡമി നടത്തുന്നുണ്ട്. നിരവധി പഠിതാക്കൾ ഇന്ന് ഞങ്ങളോടൊപ്പം ദീനിനെ കുറിച്ച് പഠിക്കുന്നു.</p>
+      <p>ഖുർആനും സുന്നത്തുമാണ് ഞങ്ങളുടെ അടിസ്ഥാനം. അറിവ് പഠിക്കുന്നതിനൊപ്പം അത് ജീവിതത്തിൽ പ്രാവർത്തികമാക്കാനും പഠിതാക്കളെ സഹായിക്കണം എന്നാണ് ഞങ്ങളുടെ ലക്ഷ്യം.</p>
+    </div>
+  </section>
+
   <section class="s" id="courses">
     <div class="kick">വിഭാഗങ്ങൾ</div>
     <h2>നിങ്ങളുടെ ക്ലാസ് തിരഞ്ഞെടുക്കുക</h2>
@@ -216,17 +244,55 @@ footer a{color:#B08A3A;font-weight:600;margin-left:4px}
     <div class="courses" id="courseList"></div>
   </section>
 
+  <!-- TODO: confirm course list
+       Draft list of the academy's courses. Edit, add or remove <li class="prog"> items below.
+       (അൽ-ബുസ്താൻ ഓൺലൈൻ മദ്റസ is in the sections list above, in COURSES near the bottom of this file.) -->
+  <section class="s" id="programs" aria-labelledby="programs-h">
+    <h2 id="programs-h">ഞങ്ങളുടെ കോഴ്സുകൾ</h2>
+    <ul class="progs">
+      <li class="prog"><div class="fi"><svg class="ic" width="22" height="22"><use href="#i-quran"/></svg></div><h3>ഖുർആൻ പഠനം</h3><p>പാരായണം, തജ്‌വീദ്, ഹിഫ്‌ള്, അർത്ഥം മനസ്സിലാക്കൽ.</p></li>
+      <li class="prog"><div class="fi"><svg class="ic" width="22" height="22"><use href="#i-lang"/></svg></div><h3>അറബി ഭാഷ</h3><p>ഖുർആനും ഇസ്‌ലാമിക ഗ്രന്ഥങ്ങളും നേരിട്ട് മനസ്സിലാക്കാനുള്ള അടിത്തറ.</p></li>
+      <li class="prog"><div class="fi"><svg class="ic" width="22" height="22"><use href="#i-users"/></svg></div><h3>മുതിർന്നവർക്കുള്ള ക്ലാസുകൾ</h3><p>ഹദീസ്, ഫിഖ്‌ഹ്, സീറ, തഫ്സീർ എന്നിവയിൽ പ്രത്യേക സീരീസുകൾ.</p></li>
+    </ul>
+  </section>
+  <!-- /TODO: confirm course list -->
+
   <section class="s" id="features">
     <div class="kick">ഓരോ ക്ലാസിനും</div>
     <h2>വായിക്കാം, കളിക്കാം, ഓർത്തുവെക്കാം</h2>
     <div class="feats">
-      <div class="feat"><div class="fi"><svg class="ic" width="22" height="22"><use href="#i-book"/></svg></div><h4>പൂർണ്ണ ക്ലാസ് നോട്ട്</h4><p>ഉസ്താദിന്റെ വാക്കുകളും തെളിവുകളും ഉദാഹരണങ്ങളും ചേർത്ത, വൃത്തിയുള്ള വായനാ പേജ്.</p></div>
-      <div class="feat"><div class="fi"><svg class="ic" width="22" height="22"><use href="#i-pdf"/></svg></div><h4>PDF ഡൗൺലോഡ്</h4><p>ഓരോ നോട്ടും PDF ആയി സൂക്ഷിക്കാം, പ്രിന്റ് ചെയ്യാം, ഷെയർ ചെയ്യാം.</p></div>
-      <div class="feat g"><div class="fi"><svg class="ic" width="22" height="22"><use href="#i-quiz"/></svg></div><h4>ഗെയിം പോലെ Quiz</h4><p>സമയം, സ്കോർ, 🔥 streak, 50:50 — ഓരോ ഉത്തരത്തിനും വിശദീകരണവും.</p></div>
-      <div class="feat"><div class="fi"><svg class="ic" width="22" height="22"><use href="#i-cards"/></svg></div><h4>Flashcards, കളികൾ</h4><p>തിരിച്ചുനോക്കി പഠിക്കാം; അറബി വാക്കുകളും അർത്ഥവും ചേർത്തുള്ള കളികൾ.</p></div>
-      <div class="feat g"><div class="fi"><svg class="ic" width="22" height="22"><use href="#i-fire"/></svg></div><h4>ദിവസേന ഒരു ചോദ്യം</h4><p>ദിവസവും ഒരു ചോദ്യം, തെറ്റിയവ വീണ്ടും പരിശീലിക്കാൻ “എന്റെ തെറ്റുകൾ”.</p></div>
+      <div class="feat"><div class="fi"><svg class="ic" width="22" height="22"><use href="#i-book"/></svg></div><h4>ക്ലാസ് നോട്ടുകൾ</h4><p>ഓരോ ക്ലാസിന്റെയും നോട്ടുകൾ വായിക്കാനും PDF ആയി ഡൗൺലോഡ് ചെയ്യാനും കഴിയും.</p></div>
+      <div class="feat g"><div class="fi"><svg class="ic" width="22" height="22"><use href="#i-quiz"/></svg></div><h4>ക്വിസുകൾ</h4><p>പഠിച്ച കാര്യങ്ങൾ ഒരു ഗെയിം കളിക്കുന്നതുപോലെ രസകരമായി ഉറപ്പിക്കാം.</p></div>
+      <div class="feat"><div class="fi"><svg class="ic" width="22" height="22"><use href="#i-grid"/></svg></div><h4>വിഭാഗം തിരിച്ചുള്ള പഠനം</h4><p>നിങ്ങളുടെ ക്ലാസ് തിരഞ്ഞെടുത്ത് നേരിട്ട് പഠനം തുടങ്ങാം.</p></div>
+      <div class="feat g"><div class="fi"><svg class="ic" width="22" height="22"><use href="#i-cards"/></svg></div><h4>Flashcards, കളികൾ</h4><p>തിരിച്ചുനോക്കി പഠിക്കാം; അറബി വാക്കുകളും അർത്ഥവും ചേർത്തുള്ള കളികൾ.</p></div>
+      <div class="feat"><div class="fi"><svg class="ic" width="22" height="22"><use href="#i-fire"/></svg></div><h4>ദിവസേന ഒരു ചോദ്യം</h4><p>ദിവസവും ഒരു ചോദ്യം, തെറ്റിയവ വീണ്ടും പരിശീലിക്കാൻ “എന്റെ തെറ്റുകൾ”.</p></div>
       <div class="feat"><div class="fi"><svg class="ic" width="22" height="22"><use href="#i-phone"/></svg></div><h4>ഫോണിൽ ഇൻസ്റ്റാൾ ചെയ്യാം</h4><p>ഒരു ആപ്പ് പോലെ ഹോം സ്ക്രീനിൽ ചേർക്കാം; നെറ്റ് ഇല്ലാതെയും തുറക്കാം.</p></div>
     </div>
+  </section>
+
+  <section class="s" id="why" aria-labelledby="why-h">
+    <h2 id="why-h">എന്തുകൊണ്ട് അലിഫ് ലാം മീം?</h2>
+    <ul class="why">
+      <li><span class="fi"><svg class="ic" width="18" height="18" aria-hidden="true"><use href="#i-check"/></svg></span>ആധികാരികമായ ഉറവിടങ്ങളിൽ നിന്നുള്ള അറിവ്</li>
+      <li><span class="fi"><svg class="ic" width="18" height="18" aria-hidden="true"><use href="#i-check"/></svg></span>പരിചയസമ്പന്നരായ ഉസ്താദുമാർ</li>
+      <li><span class="fi"><svg class="ic" width="18" height="18" aria-hidden="true"><use href="#i-check"/></svg></span>മലയാളത്തിൽ ലളിതമായ വിശദീകരണം, ഒപ്പം അറബി മൂലപാഠവും</li>
+      <li><span class="fi"><svg class="ic" width="18" height="18" aria-hidden="true"><use href="#i-check"/></svg></span>ലോകത്ത് എവിടെയിരുന്നും ഓൺലൈനായി പഠിക്കാം</li>
+      <li><span class="fi"><svg class="ic" width="18" height="18" aria-hidden="true"><use href="#i-check"/></svg></span>കുട്ടികൾക്ക് ആകർഷകമായ, ചിട്ടയോടെ തയ്യാറാക്കിയ പാഠപുസ്തകങ്ങൾ</li>
+    </ul>
+  </section>
+
+  <section class="join" aria-labelledby="join-h">
+    <h2 id="join-h">അറിവിന്റെ ഈ യാത്രയിൽ നിങ്ങളും പങ്കുചേരൂ.</h2>
+    <div class="ctas">
+      <a class="btn pri" href="#courses">ക്ലാസുകൾ കാണുക <svg class="ic" width="18" height="18"><use href="#i-arrow"/></svg></a>
+      <!-- TODO: replace #contact with the academy's WhatsApp / email link -->
+      <a class="btn ghost" href="#contact">ഞങ്ങളെ ബന്ധപ്പെടുക</a>
+    </div>
+    <figure>
+      <blockquote dir="rtl" lang="ar">«مَنْ سَلَكَ طَرِيقًا يَلْتَمِسُ فِيهِ عِلْمًا سَهَّلَ اللَّهُ لَهُ بِهِ طَرِيقًا إِلَى الْجَنَّةِ»</blockquote>
+      <p class="tr" lang="ml">"അറിവ് തേടി ഒരു വഴിയിൽ പ്രവേശിക്കുന്നവന് അല്ലാഹു അതിലൂടെ സ്വർഗത്തിലേക്കുള്ള വഴി എളുപ്പമാക്കിക്കൊടുക്കും."</p>
+      <figcaption lang="ml">(സ്വഹീഹ് മുസ്‌ലിം)</figcaption>
+    </figure>
   </section>
 
 </main>
@@ -273,8 +339,8 @@ const COURSES = [
     badge: "കുട്ടികൾക്ക്",
     title: "അൽ-ബുസ്താൻ ഓൺലൈൻ മദ്റസ",
     ar: "مَدْرَسَةُ الْبُسْتَانِ",
-    text: "ക്ലാസ് തിരിച്ചുള്ള പാഠങ്ങൾ, അഖീദ ചോദ്യോത്തരങ്ങൾ, കുട്ടികൾക്ക് പറ്റിയ കളികൾ.",
-    tags: ["അഖീദ", "ഫിഖ്ഹ്", "സീറ", "Quiz"]
+    text: "കുട്ടികൾക്കായി ക്ലാസ് തിരിച്ചുള്ള ഇസ്‌ലാമിക പഠനം. അഖീദ, ഫിഖ്‌ഹ്, സൂറത്തുകൾ, ഹദീസുകൾ, അദ്കാർ, സീറ, ആദാബ് എന്നിവ ഇതിൽ ഉൾപ്പെടുന്നു.",
+    tags: ["അഖീദ", "ഫിഖ്‌ഹ്", "സീറ", "Quiz"]
   }
 ];
 

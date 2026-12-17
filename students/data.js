@@ -29,7 +29,7 @@ window.STUDENT_DATA = {
               classes: [
                 {
                   id: "qn-hadees-01", no: 1,
-                  title: "അസൂയ അനുവദനീയമായ രണ്ട് കാര്യങ്ങൾ (ലാ ഹസദ ഇല്ലാ ഫിസ്നതൈൻ)",
+                  title: "അസൂയ അനുവദനീയമായ രണ്ട് കാര്യങ്ങൾ",
                   youtube: "https://youtu.be/p1ZjE0z7eG4",
                   notes: true, pdf: true, quiz: true
                 }

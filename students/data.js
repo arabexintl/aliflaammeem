@@ -30,8 +30,15 @@ window.STUDENT_DATA = {
               playlist: "https://www.youtube.com/playlist?list=PLVIlzz8YdPoA",
               classes: [
                 {
+                  id: "qn-hadees-intro", no: 0, label: "ആമുഖം",
+                  title: "ഇമാം നവവി (റഹി)യും റിയാളുസ്സ്വാലിഹീനും",
+                  youtube: "https://youtu.be/USog4zh9NS4",
+                  notes: true, pdf: true, quiz: true
+                },
+                {
                   id: "qn-hadees-ayat", no: 1, label: "ആയത്തുകൾ",
                   title: "അറിവിന്റെ മഹത്വം: നാല് ആയത്തുകൾ",
+                  youtube: "https://youtu.be/77hfVpvUeEc",
                   notes: true, pdf: true, quiz: true
                 },
                 {

@@ -1,0 +1,62 @@
+/*
+  Students area data. Edit here only.
+
+  Course → batches → subjects → classes.
+  Each class:
+    id      unique, used in file names (e.g. "qn-hadees-01")
+    no      class number
+    title   class topic
+    date    "YYYY-MM-DD" (optional)
+    youtube full video link (optional; the subject's playlist is shown anyway)
+    notes   true when students/notes/<id>.html exists
+    pdf     true when students/pdf/<id>.pdf exists (otherwise the browser's print-to-PDF is used)
+    quiz    true when students/quiz/<id>.json exists
+*/
+window.STUDENT_DATA = {
+  courses: [
+    {
+      id: "al-qalam",
+      name: "അൽഖലം ഇസ്‌ലാമിക് കോഴ്സ്",
+      logo: "../assets/al-qalam-logo.png",
+      batches: [
+        {
+          id: "night",
+          name: "രാത്രി ബാച്ച്",
+          subjects: [
+            {
+              id: "qn-hadees", name: "ഹദീസ്", ar: "الحديث", ustad: "സലാഹുദ്ദീൻ അൽ ഹികമി",
+              playlist: "https://www.youtube.com/playlist?list=PLVIlzz8YdPoA",
+              classes: []
+            },
+            {
+              id: "qn-aqeedah", name: "അഖീദ", ar: "العقيدة", ustad: "സലാഹുദ്ദീൻ അൽ ഹികമി",
+              playlist: "https://www.youtube.com/playlist?list=PLYjC1sqUbCdI",
+              classes: []
+            }
+          ]
+        },
+        {
+          id: "morning",
+          name: "രാവിലെ ബാച്ച്",
+          subjects: [
+            {
+              id: "qm-fiqh", name: "ഫിഖ്ഹ്", ar: "الفقه", ustad: "അർഷദ് അൽ ഹികമി",
+              playlist: "https://www.youtube.com/playlist?list=PLQvQ1OQSEWLk",
+              classes: []
+            },
+            {
+              id: "qm-aqeedah", name: "അഖീദ", ar: "العقيدة", ustad: "ആസിഫ് അൽ ഹികമി",
+              playlist: "https://www.youtube.com/playlist?list=PLKclZucxhAZU",
+              classes: []
+            },
+            {
+              id: "qm-thafseer", name: "തഫ്സീർ", ar: "التفسير", ustad: "ഷാഫി അൽ ഹികമി",
+              playlist: "https://www.youtube.com/playlist?list=PLVbyqu7RcChs",
+              classes: []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+};

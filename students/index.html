@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0F14">
+<meta name="color-scheme" content="light only">
+<link rel="manifest" href="../manifest.json">
+<link rel="icon" href="../assets/icon-192.png">
+<link rel="apple-touch-icon" href="../assets/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Sans+Malayalam:wght@400;500;600;700&family=Noto+Serif+Malayalam:wght@500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<title>പഠന ഏരിയ · Alif Laam Meem</title>
+<meta name="description" content="അലിഫ് ലാം മീം അക്കാഡമി പഠിതാക്കൾക്ക്: ക്ലാസ് നോട്ടുകൾ, YouTube ക്ലാസുകൾ, PDF, Quiz.">
+<meta property="og:title" content="പഠന ഏരിയ · Alif Laam Meem">
+<meta property="og:description" content="ക്ലാസ് നോട്ടുകൾ, YouTube ക്ലാസുകൾ, PDF, Quiz.">
+<meta property="og:image" content="https://arabexinternational.com/aliflaammeem/assets/og-v3.png">
+<style>
+:root{
+  --night:#0B0F14; --cyan:#00ACD4; --sky:#9CCDDB; --gold:#D39800; --gold-bg:#FBF3DF;
+  --bg:#FFFFFF; --soft:#F4F7F9; --ink:#14202B; --muted:#5F6B7A; --faint:#98A2B3; --line:#E6EBEF; --tint:#E6F6FA; --deep:#007C9B;
+  --ok:#157A52; --ok-bg:#E8F7EF; --bad:#B42318; --bad-bg:#FDECEA;
+  --serif:"Noto Serif Malayalam","Noto Sans Malayalam",serif;
+  --sans:"Noto Sans Malayalam","Nirmala UI",system-ui,sans-serif;
+  --latin:"Poppins","Noto Sans Malayalam",system-ui,sans-serif;
+  --ar:"Amiri","Noto Naskh Arabic","Traditional Arabic",serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--soft);color:var(--ink);font-family:var(--sans);line-height:1.7;min-height:100vh;display:flex;flex-direction:column}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radius:10px}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px;width:100%}
+.ic{flex:none;display:block}
+[lang=ar]{font-family:var(--ar);direction:rtl}
+
+.bar{position:sticky;top:0;z-index:10;background:rgba(11,15,20,.94);backdrop-filter:blur(10px)}
+.bar .wrap{display:flex;align-items:center;gap:12px;height:60px}
+.bar img{width:34px;height:34px}
+.bar .bn{flex:1;color:#fff;font-family:var(--latin);font-weight:600;font-size:.95rem;line-height:1.2}
+.bar .bn span{color:var(--gold)}
+.bar .bn small{display:block;font-family:var(--sans);font-weight:500;font-size:.72rem;color:#9AA8B6}
+.bar .home{color:#C5D0DA;font-size:.85rem;display:flex;align-items:center;gap:6px}
+
+main{flex:1;padding:22px 0 50px}
+.crumbs{display:flex;flex-wrap:wrap;gap:4px 8px;font-size:.85rem;color:var(--muted);margin-bottom:14px}
+.crumbs a{color:var(--deep);font-weight:600}
+.crumbs span.sep{color:var(--faint)}
+h1{font-family:var(--serif);font-size:clamp(1.35rem,4.4vw,1.8rem);line-height:1.4}
+.lead{color:var(--muted);margin-top:4px}
+
+.card{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:18px}
+.grid{display:grid;gap:12px;margin-top:18px}
+.course-head{display:flex;align-items:center;gap:14px;background:var(--night);color:#fff;border-radius:18px;padding:16px 18px;margin-top:18px}
+.course-head img{height:56px;width:auto}
+.course-head h2{font-family:var(--serif);font-size:1.15rem}
+.batch{margin-top:22px}
+.batch h3{font-size:.95rem;color:var(--deep);font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.batch h3::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold)}
+.subj{display:flex;align-items:center;gap:14px}
+.subj .ini{width:64px;height:52px;border-radius:14px;background:var(--tint);color:var(--deep);display:grid;place-items:center;font-family:var(--ar);font-weight:700;font-size:1.15rem;line-height:1;flex:none}
+.subj .t{flex:1}
+.subj .t b{display:block;font-family:var(--serif);font-size:1.08rem}
+.subj .t small{color:var(--muted);font-size:.88rem}
+.subj .n{font-size:.78rem;color:var(--muted);background:var(--soft);border-radius:20px;padding:2px 10px;white-space:nowrap}
+a.card:hover{border-color:var(--sky)}
+
+.pl{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-weight:600;color:#C4302B;font-size:.92rem}
+.cls{display:flex;align-items:center;gap:14px}
+.cls .no{width:42px;height:42px;border-radius:50%;background:var(--night);color:var(--gold);display:grid;place-items:center;font-family:var(--latin);font-weight:700;flex:none}
+.cls .t{flex:1}
+.cls .t b{display:block;font-weight:700;line-height:1.5}
+.cls .t small{color:var(--muted);font-size:.82rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chips span{font-size:.72rem;font-weight:600;padding:1px 8px;border-radius:8px;background:var(--tint);color:var(--deep)}
+.empty{text-align:center;color:var(--muted);padding:30px 18px}
+.empty b{display:block;color:var(--ink);font-family:var(--serif);font-size:1.05rem;margin-bottom:4px}
+
+.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.act{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:64px;border-radius:14px;background:var(--bg);border:1px solid var(--line);font-size:.82rem;font-weight:600;text-align:center;padding:8px}
+.act.yt{color:#C4302B}.act.pdf{color:var(--deep)}.act.qz{background:var(--night);color:var(--gold);border-color:var(--night)}
+.act[aria-disabled=true]{opacity:.45;pointer-events:none}
+
+/* notes */
+.notes{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:22px 20px;margin-top:16px;font-size:1.03rem}
+.notes h2{font-family:var(--serif);font-size:1.25rem;line-height:1.45;margin:26px 0 8px;color:var(--ink);padding-bottom:6px;border-bottom:2px solid var(--gold-bg)}
+.notes h2:first-child{margin-top:0}
+.notes h3{font-family:var(--serif);font-size:1.08rem;margin:20px 0 6px;color:var(--deep)}
+.notes p{margin:8px 0}
+.notes ul,.notes ol{margin:8px 0 8px 1.3em}
+.notes li{margin:4px 0}
+.notes strong{color:var(--ink)}
+.notes .ayah,.notes .hadith,.notes .arabic{font-family:var(--ar);direction:rtl;text-align:right;font-size:1.45rem;line-height:2.1;padding:12px 16px;border-radius:12px;margin:12px 0 4px}
+.notes .ayah{background:var(--gold-bg);border-right:4px solid var(--gold)}
+.notes .hadith{background:var(--tint);border-right:4px solid var(--cyan)}
+.notes .arabic{background:var(--soft)}
+.notes .ref{font-size:.85rem;color:var(--muted);text-align:right;margin-top:0}
+.notes .tr{background:var(--soft);border-radius:10px;padding:10px 14px;margin:4px 0 12px}
+.notes .key{background:var(--ok-bg);border-radius:12px;padding:12px 16px;margin:14px 0}
+.notes .key::before{content:"ശ്രദ്ധിക്കുക";display:block;font-weight:700;color:var(--ok);font-size:.85rem}
+.notes .summary{background:var(--night);color:#E6EEF4;border-radius:14px;padding:16px 18px;margin-top:24px}
+.notes .summary h2{color:#fff;border-color:rgba(255,255,255,.12);margin-top:0}
+.notes table{width:100%;border-collapse:collapse;margin:10px 0;font-size:.95rem}
+.notes th,.notes td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.notes th{background:var(--soft)}
+
+/* quiz */
+.qtop{display:flex;align-items:center;gap:10px;margin-top:16px;font-size:.88rem;color:var(--muted)}
+.qtop .prog{flex:1;height:8px;border-radius:8px;background:var(--line);overflow:hidden}
+.qtop .prog i{display:block;height:100%;background:var(--cyan);transition:width .3s}
+.qtop .streak{font-weight:700;color:#C2410C}
+.qcard{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:20px;margin-top:12px}
+.qcard .q{font-family:var(--serif);font-weight:700;font-size:1.12rem;line-height:1.6}
+.opts{display:grid;gap:10px;margin-top:16px}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;width:100%;padding:14px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);font-size:1rem;line-height:1.5}
+.opt .k{width:30px;height:30px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-family:var(--latin);font-weight:600;font-size:.85rem;flex:none}
+.opt:hover:not([disabled]){border-color:var(--sky)}
+.opt.ok{border-color:var(--ok);background:var(--ok-bg)}.opt.ok .k{background:var(--ok);color:#fff}
+.opt.bad{border-color:var(--bad);background:var(--bad-bg)}.opt.bad .k{background:var(--bad);color:#fff}
+.opt[disabled]{cursor:default}
+.explain{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--soft);font-size:.95rem}
+.explain b{display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:14px;font-weight:700;background:var(--cyan);color:#fff;width:100%;margin-top:14px}
+.btn.ghost{background:var(--bg);color:var(--ink);border:1.5px solid var(--line)}
+.result{text-align:center;padding:28px 20px}
+.result .big{font-family:var(--latin);font-weight:700;font-size:3rem;color:var(--deep);line-height:1.2}
+.result p{color:var(--muted)}
+
+footer{border-top:1px solid var(--line);background:var(--bg);padding:16px 0;font-size:.74rem;color:var(--faint)}
+footer a{color:#B08A3A;font-weight:600}
+
+@media print{
+  .bar,.crumbs,.actions,footer,.noprint{display:none!important}
+  body{background:#fff}
+  main{padding:0}
+  .notes{border:0;padding:0;font-size:12pt}
+  .notes .summary{color:#000;background:#f2f2f2}
+  .notes .summary h2{color:#000}
+  .phead{display:block!important}
+  h2,h3{break-after:avoid}
+  .ayah,.hadith,.arabic,.key,.tr{break-inside:avoid}
+}
+.phead{display:none;margin-bottom:12px;border-bottom:2px solid #000;padding-bottom:8px}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-yt" viewBox="0 0 24 24"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.8 15V9l5.8 3Z"/></symbol>
+  <symbol id="i-pdf" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 12v6M9 15l3 3 3-3"/></g></symbol>
+  <symbol id="i-quiz" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11h4M8 9v4M15 12h.01M18 10h.01"/><path d="M17.3 5H6.7a4 4 0 0 0-4 3.6L2 15a3 3 0 0 0 5.4 1.8L9 15h6l1.6 1.8A3 3 0 0 0 22 15l-.7-6.4a4 4 0 0 0-4-3.6Z"/></g></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11 12 3l9 8M5 9.5V21h14V9.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></symbol>
+</svg>
+
+<header class="bar">
+  <div class="wrap">
+    <img src="../assets/mark.png" alt="">
+    <a class="bn" href="#/">Alif Laam <span>Meem</span><small>പഠന ഏരിയ</small></a>
+    <a class="home" href="../"><svg class="ic" width="16" height="16"><use href="#i-home"/></svg>ഹോം</a>
+  </div>
+</header>
+
+<main><div class="wrap" id="app"></div></main>
+
+<footer><div class="wrap">Designed by <a href="https://arabexinternational.com/techsolutions/" target="_blank" rel="noopener">Arabex Tech Solutions ↗</a></div></footer>
+
+<script src="data.js"></script>
+<script>
+const D = window.STUDENT_DATA;
+const app = document.getElementById("app");
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const ml = n => String(n);
+const store = {
+  get(k) { try { return JSON.parse(localStorage.getItem("alm:" + k)); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem("alm:" + k, JSON.stringify(v)); } catch {} }
+};
+
+/* index every subject and class with its parents */
+const SUBJ = {}, CLS = {};
+D.courses.forEach(c => c.batches.forEach(b => b.subjects.forEach(s => {
+  SUBJ[s.id] = { c, b, s };
+  s.classes.forEach(k => CLS[k.id] = { c, b, s, k });
+})));
+
+const crumbs = parts => `<nav class="crumbs noprint" aria-label="Breadcrumb">${parts.map((p, i) =>
+  (i ? '<span class="sep">›</span>' : "") + (p[1] ? `<a href="${p[1]}">${esc(p[0])}</a>` : `<span>${esc(p[0])}</span>`)).join("")}</nav>`;
+const fmtDate = d => { if (!d) return ""; const t = new Date(d + "T00:00:00"); return isNaN(t) ? d : t.toLocaleDateString("ml-IN", { day: "numeric", month: "long", year: "numeric" }); };
+
+function viewHome() {
+  document.title = "പഠന ഏരിയ · Alif Laam Meem";
+  app.innerHTML = `
+    <h1>പഠന ഏരിയ</h1>
+    <p class="lead">നിങ്ങളുടെ ബാച്ചും വിഷയവും തിരഞ്ഞെടുക്കുക.</p>
+    ${D.courses.map(c => `
+      <div class="course-head">${c.logo ? `<img src="${esc(c.logo)}" alt="">` : ""}<h2>${esc(c.name)}</h2></div>
+      ${c.batches.map(b => `
+        <section class="batch">
+          <h3>${esc(b.name)}</h3>
+          <div class="grid">
+            ${b.subjects.map(s => `
+              <a class="card subj" href="#/s/${esc(s.id)}">
+                <span class="ini" lang="ar">${esc(s.ar || "")}</span>
+                <span class="t"><b>${esc(s.name)}</b><small>${esc(s.ustad)}</small></span>
+                <span class="n">${s.classes.length ? ml(s.classes.length) + " ക്ലാസ്" : "ഉടൻ"}</span>
+              </a>`).join("")}
+          </div>
+        </section>`).join("")}`).join("")}`;
+}
+
+function viewSubject(id) {
+  const x = SUBJ[id]; if (!x) return viewHome();
+  const { c, b, s } = x;
+  document.title = `${s.name} · ${b.name} · Alif Laam Meem`;
+  const list = [...s.classes].sort((a, z) => z.no - a.no);
+  app.innerHTML = `
+    ${crumbs([["പഠന ഏരിയ", "#/"], [c.name], [b.name]])}
+    <h1>${esc(s.name)}</h1>
+    <p class="lead">${esc(s.ustad)} · ${esc(b.name)}</p>
+    ${s.playlist ? `<a class="pl" href="${esc(s.playlist)}" target="_blank" rel="noopener"><svg class="ic" width="22" height="22"><use href="#i-yt"/></svg>എല്ലാ ക്ലാസുകളും YouTube-ൽ</a>` : ""}
+    <div class="grid">
+      ${list.length ? list.map(k => `
+        <a class="card cls" href="#/c/${esc(k.id)}">
+          <span class="no">${ml(k.no)}</span>
+          <span class="t"><b>${esc(k.title)}</b>${k.date ? `<small>${esc(fmtDate(k.date))}</small>` : ""}
+            <span class="chips">${k.notes ? "<span>നോട്ട്</span>" : ""}${k.notes || k.pdf ? "<span>PDF</span>" : ""}${k.quiz ? "<span>Quiz</span>" : ""}${k.youtube ? "<span>വീഡിയോ</span>" : ""}</span></span>
+          <svg class="ic" width="18" height="18"><use href="#i-next"/></svg>
+        </a>`).join("") : `
+        <div class="card empty"><b>ക്ലാസ് നോട്ടുകൾ ഉടൻ വരും</b>ഇപ്പോൾ ക്ലാസുകൾ YouTube-ൽ കാണാം.</div>`}
+    </div>`;
+}
+
+async function viewClass(id) {
+  const x = CLS[id]; if (!x) return viewHome();
+  const { c, b, s, k } = x;
+  document.title = `${k.title} · ${s.name} · Alif Laam Meem`;
+  const yt = k.youtube || s.playlist;
+  app.innerHTML = `
+    ${crumbs([["പഠന ഏരിയ", "#/"], [b.name], [s.name, "#/s/" + s.id]])}
+    <div class="phead"><b>${esc(c.name)} · ${esc(b.name)}</b><br>${esc(s.name)} · ${esc(s.ustad)} · ക്ലാസ് ${ml(k.no)}</div>
+    <h1>${esc(k.title)}</h1>
+    <p class="lead">${esc(s.ustad)} · ക്ലാസ് ${ml(k.no)}${k.date ? " · " + esc(fmtDate(k.date)) : ""}</p>
+    <div class="actions">
+      <a class="act yt" href="${esc(yt)}" target="_blank" rel="noopener" ${yt ? "" : 'aria-disabled="true"'}><svg class="ic" width="24" height="24"><use href="#i-yt"/></svg>YouTube</a>
+      ${k.pdf ? `<a class="act pdf" href="pdf/${esc(k.id)}.pdf" download><svg class="ic" width="22" height="22"><use href="#i-pdf"/></svg>PDF</a>`
+              : `<button class="act pdf" id="printBtn" ${k.notes ? "" : 'aria-disabled="true"'}><svg class="ic" width="22" height="22"><use href="#i-pdf"/></svg>PDF</button>`}
+      <a class="act qz" href="#/q/${esc(k.id)}" ${k.quiz ? "" : 'aria-disabled="true"'}><svg class="ic" width="22" height="22"><use href="#i-quiz"/></svg>Quiz</a>
+    </div>
+    <article class="notes" id="notes">${k.notes ? "<p>ലോഡ് ചെയ്യുന്നു…</p>" : "<p>ഈ ക്ലാസിന്റെ നോട്ട് ഉടൻ വരും.</p>"}</article>`;
+  const pb = document.getElementById("printBtn"); if (pb) pb.onclick = () => window.print();
+  if (k.notes) {
+    try {
+      const r = await fetch(`notes/${k.id}.html`, { cache: "no-cache" });
+      if (!r.ok) throw 0;
+      document.getElementById("notes").innerHTML = await r.text();
+    } catch { document.getElementById("notes").innerHTML = "<p>നോട്ട് തുറക്കാൻ കഴിഞ്ഞില്ല. ഇന്റർനെറ്റ് കണക്ഷൻ നോക്കി വീണ്ടും ശ്രമിക്കുക.</p>"; }
+  }
+}
+
+/* quiz: one question at a time, instant feedback with explanation, score and streak */
+async function viewQuiz(id) {
+  const x = CLS[id]; if (!x || !x.k.quiz) return viewHome();
+  const { b, s, k } = x;
+  document.title = `Quiz · ${k.title} · Alif Laam Meem`;
+  let qs;
+  try { const r = await fetch(`quiz/${k.id}.json`, { cache: "no-cache" }); if (!r.ok) throw 0; qs = await r.json(); }
+  catch { app.innerHTML = `${crumbs([["പഠന ഏരിയ", "#/"], [s.name, "#/s/" + s.id], [k.title, "#/c/" + k.id]])}<div class="card empty"><b>Quiz തുറക്കാൻ കഴിഞ്ഞില്ല</b>ഇന്റർനെറ്റ് കണക്ഷൻ നോക്കി വീണ്ടും ശ്രമിക്കുക.</div>`; return; }
+  const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const deck = shuffle(qs).map(q => { const o = shuffle(q.options.map((t, i) => ({ t, ok: i === q.answer }))); return { ...q, o }; });
+  let i = 0, score = 0, streak = 0, best = 0;
+  const head = () => `${crumbs([["പഠന ഏരിയ", "#/"], [s.name, "#/s/" + s.id], [k.title, "#/c/" + k.id]])}<h1>Quiz</h1><p class="lead">${esc(k.title)}</p>`;
+
+  function show() {
+    const q = deck[i];
+    app.innerHTML = `${head()}
+      <div class="qtop"><span>${i + 1} / ${deck.length}</span><span class="prog"><i style="width:${i / deck.length * 100}%"></i></span><span class="streak">${streak > 1 ? "🔥 " + streak : ""}</span><span>സ്കോർ ${score}</span></div>
+      <div class="qcard">
+        <div class="q">${esc(q.q)}</div>
+        <div class="opts">${q.o.map((o, j) => `<button class="opt" data-j="${j}"><span class="k">${"ABCD"[j] || j + 1}</span><span>${esc(o.t)}</span></button>`).join("")}</div>
+        <div id="after"></div>
+      </div>`;
+    app.querySelectorAll(".opt").forEach(btn => btn.onclick = () => pick(+btn.dataset.j));
+  }
+  function pick(j) {
+    const q = deck[i], right = q.o[j].ok;
+    app.querySelectorAll(".opt").forEach((btn, n) => { btn.disabled = true; if (q.o[n].ok) btn.classList.add("ok"); else if (n === j) btn.classList.add("bad"); });
+    if (right) { score++; streak++; best = Math.max(best, streak); } else streak = 0;
+    document.getElementById("after").innerHTML = `
+      ${q.explain ? `<div class="explain"><b>${right ? "ശരിയാണ് ✓" : "ശരിയുത്തരം: " + esc(q.o.find(o => o.ok).t)}</b>${esc(q.explain)}</div>` : ""}
+      <button class="btn" id="nx">${i + 1 < deck.length ? "അടുത്ത ചോദ്യം" : "ഫലം കാണുക"}<svg class="ic" width="18" height="18"><use href="#i-next"/></svg></button>`;
+    document.getElementById("nx").onclick = () => { i++; i < deck.length ? show() : end(); };
+    document.getElementById("nx").focus();
+  }
+  function end() {
+    const pct = Math.round(score / deck.length * 100);
+    const prev = store.get("best:" + k.id) || 0; if (pct > prev) store.set("best:" + k.id, pct);
+    const msg = pct >= 80 ? "മാശാ അല്ലാഹ്, നന്നായി!" : pct >= 50 ? "നല്ല ശ്രമം. നോട്ട് ഒന്നുകൂടി വായിച്ച് വീണ്ടും ശ്രമിക്കൂ." : "നോട്ട് ഒന്നുകൂടി വായിച്ച് വീണ്ടും ശ്രമിക്കൂ.";
+    const share = `Alif Laam Meem Quiz\n${s.name} · ${k.title}\nഎന്റെ സ്കോർ: ${score}/${deck.length}\n${location.href.split("#")[0]}#/q/${k.id}`;
+    app.innerHTML = `${head()}
+      <div class="qcard result">
+        <div class="big">${score}/${deck.length}</div>
+        <p>${esc(msg)}</p>
+        ${best > 2 ? `<p>ഏറ്റവും നീണ്ട streak: 🔥 ${best}</p>` : ""}
+        <p>മികച്ച സ്കോർ: ${Math.max(pct, prev)}%</p>
+        <button class="btn" id="again">വീണ്ടും കളിക്കാം</button>
+        <a class="btn ghost" href="https://wa.me/?text=${encodeURIComponent(share)}" target="_blank" rel="noopener"><svg class="ic" width="18" height="18"><use href="#i-wa"/></svg>സ്കോർ ഷെയർ ചെയ്യാം</a>
+        <a class="btn ghost" href="#/c/${esc(k.id)}">നോട്ടിലേക്ക് മടങ്ങാം</a>
+      </div>`;
+    document.getElementById("again").onclick = () => viewQuiz(id);
+  }
+  show();
+}
+
+function route() {
+  const [, kind, id] = (location.hash.slice(1) || "/").split("/");
+  window.scrollTo(0, 0);
+  if (kind === "s") viewSubject(id);
+  else if (kind === "c") viewClass(id);
+  else if (kind === "q") viewQuiz(id);
+  else viewHome();
+}
+addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>

@@ -34,3 +34,14 @@ The WhatsApp group link is `SITE.whatsapp` just above it.
 - `index.html`: the whole page (no build step)
 - `assets/`: logo mark, icons, share image (`og-v2.png`; rename to a new version when it changes so WhatsApp refreshes)
 - `manifest.json`, `sw.js`: install on phone / offline
+
+## Students area (`students/`)
+Live at `/aliflaammeem/students/`. Course → batch → subject (with ustad) → classes.
+Each class has the YouTube link, full notes, PDF and a quiz.
+
+- `students/data.js` – the only list to edit: courses, batches, subjects (ustad, playlist) and classes.
+- `students/notes/<class-id>.html` – the class notes (HTML fragment). Boxes: `.ayah`, `.hadith`, `.arabic` (Arabic text), `.ref` (source), `.tr` (translation), `.key` (important point), `.summary` (closing summary).
+- `students/pdf/<class-id>.pdf` – optional ready-made PDF; without it the PDF button uses the browser's print/save-as-PDF.
+- `students/quiz/<class-id>.json` – `[{ "q": "...", "options": ["...", "..."], "answer": 0, "explain": "..." }]` (answer = index of the correct option).
+
+Notes are written from the class transcript without dropping content; quiz questions come only from the notes.

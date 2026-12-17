@@ -188,7 +188,7 @@ const store = {
 const SUBJ = {}, CLS = {};
 D.courses.forEach(c => c.batches.forEach(b => b.subjects.forEach(s => {
   SUBJ[s.id] = { c, b, s };
-  s.classes.forEach(k => CLS[k.id] = { c, b, s, k });
+  s.classes.forEach(k => { CLS[k.id] = { c, b, s, k }; (k.aliases || []).forEach(a => CLS[a] = CLS[k.id]); });
 })));
 
 const crumbs = parts => `<nav class="crumbs noprint" aria-label="Breadcrumb">${parts.map((p, i) =>

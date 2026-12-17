@@ -237,7 +237,6 @@ function viewSubject(id) {
     ${crumbs([["പഠന ഏരിയ", "#/"], [c.name], [b.name]])}
     <h1>${esc(s.name)}</h1>
     <p class="lead">${esc(s.ustad)} · ${esc(b.name)}</p>
-    ${ytEmbed(s.playlist) ? `<div class="video"><iframe src="${esc(ytEmbed(s.playlist))}" title="${esc(s.name)} · ${esc(b.name)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>` : ""}
     <div class="grid">
       ${list.length ? list.map(k => `
         <a class="card cls" href="#/c/${esc(k.id)}">
@@ -246,7 +245,7 @@ function viewSubject(id) {
             <span class="chips">${k.notes ? "<span>നോട്ട്</span>" : ""}${k.notes || k.pdf ? "<span>PDF</span>" : ""}${k.quiz ? "<span>Quiz</span>" : ""}${k.youtube ? "<span>വീഡിയോ</span>" : ""}</span></span>
           <svg class="ic" width="18" height="18"><use href="#i-next"/></svg>
         </a>`).join("") : `
-        <div class="card empty"><b>ക്ലാസ് നോട്ടുകൾ ഉടൻ വരും</b>ഇപ്പോൾ ക്ലാസുകൾ മുകളിലെ വീഡിയോയിൽ കാണാം.</div>`}
+        <div class="card empty"><b>ക്ലാസുകൾ ഉടൻ വരും</b>ഈ വിഷയത്തിന്റെ ക്ലാസുകൾ ഇവിടെ ചേർക്കും, ഇൻ ഷാ അല്ലാഹ്.</div>`}
     </div>`;
 }
 
@@ -254,7 +253,7 @@ async function viewClass(id) {
   const x = CLS[id]; if (!x) return viewHome();
   const { c, b, s, k } = x;
   document.title = `${k.title} · ${s.name} · Alif Laam Meem`;
-  const embed = ytEmbed(k.youtube) || ytEmbed(s.playlist);
+  const embed = ytEmbed(k.youtube);
   app.innerHTML = `
     ${crumbs([["പഠന ഏരിയ", "#/"], [b.name], [s.name, "#/s/" + s.id]])}
     <div class="phead"><b>${esc(c.name)} · ${esc(b.name)}</b><br>${esc(s.name)} · ${esc(s.ustad)} · ${esc(label(k))}</div>

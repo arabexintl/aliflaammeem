@@ -173,8 +173,9 @@ footer a{color:#B08A3A;font-weight:600}
 
 <footer><div class="wrap">Designed by <a href="https://arabexinternational.com/techsolutions/" target="_blank" rel="noopener">Arabex Tech Solutions ↗</a></div></footer>
 
-<script src="data.js"></script>
 <script>
+/* data.js is loaded fresh on every visit (no browser cache), so new classes show up at once */
+function start() {
 const D = window.STUDENT_DATA;
 const app = document.getElementById("app");
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -340,6 +341,14 @@ function route() {
 }
 addEventListener("hashchange", route);
 route();
+}
+(function () {
+  const d = document.createElement("script");
+  d.src = "data.js?t=" + Date.now();
+  d.onload = start;
+  d.onerror = () => { document.getElementById("app").innerHTML = "<p>ലോഡ് ചെയ്യാൻ കഴിഞ്ഞില്ല. ഇന്റർനെറ്റ് കണക്ഷൻ നോക്കി വീണ്ടും ശ്രമിക്കുക.</p>"; };
+  document.head.appendChild(d);
+})();
 </script>
 </body>
 </html>

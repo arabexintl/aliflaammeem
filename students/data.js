@@ -4,10 +4,11 @@
   Course → batches → subjects → classes.
   Each class:
     id      unique, used in file names (e.g. "qn-hadees-01")
-    no      class number
+    no      order number (used for sorting and the round badge)
+    label   optional text shown instead of "ക്ലാസ് <no>" (e.g. "ഹദീസ് 2")
     title   class topic
     date    "YYYY-MM-DD" (optional)
-    youtube full video link (optional; the subject's playlist is shown anyway)
+    youtube video link; shown as a player inside the page (falls back to the subject's playlist)
     notes   true when students/notes/<id>.html exists
     pdf     true when students/pdf/<id>.pdf exists (otherwise the browser's print-to-PDF is used)
     quiz    true when students/quiz/<id>.json exists
@@ -28,7 +29,7 @@ window.STUDENT_DATA = {
               playlist: "https://www.youtube.com/playlist?list=PLVIlzz8YdPoA",
               classes: [
                 {
-                  id: "qn-hadees-01", no: 1,
+                  id: "qn-hadees-01", no: 2, label: "ഹദീസ് 2",
                   title: "അസൂയ അനുവദനീയമായ രണ്ട് കാര്യങ്ങൾ",
                   youtube: "https://youtu.be/p1ZjE0z7eG4",
                   notes: true, pdf: true, quiz: true

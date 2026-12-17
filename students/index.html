@@ -78,7 +78,9 @@ a.card:hover{border-color:var(--sky)}
 .empty{text-align:center;color:var(--muted);padding:30px 18px}
 .empty b{display:block;color:var(--ink);font-family:var(--serif);font-size:1.05rem;margin-bottom:4px}
 
-.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.actions{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}
+.video{position:relative;aspect-ratio:16/9;margin-top:16px;border-radius:16px;overflow:hidden;background:#000}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .act{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:64px;border-radius:14px;background:var(--bg);border:1px solid var(--line);font-size:.82rem;font-weight:600;text-align:center;padding:8px}
 .act.yt{color:#C4302B}.act.pdf{color:var(--deep)}.act.qz{background:var(--night);color:var(--gold);border-color:var(--night)}
 .act[aria-disabled=true]{opacity:.45;pointer-events:none}
@@ -191,6 +193,18 @@ D.courses.forEach(c => c.batches.forEach(b => b.subjects.forEach(s => {
 
 const crumbs = parts => `<nav class="crumbs noprint" aria-label="Breadcrumb">${parts.map((p, i) =>
   (i ? '<span class="sep">›</span>' : "") + (p[1] ? `<a href="${p[1]}">${esc(p[0])}</a>` : `<span>${esc(p[0])}</span>`)).join("")}</nav>`;
+/* YouTube link → privacy-enhanced embed URL (video or playlist) */
+function ytEmbed(u) {
+  if (!u) return "";
+  try {
+    const x = new URL(u), list = x.searchParams.get("list");
+    let id = x.hostname.includes("youtu.be") ? x.pathname.slice(1) : x.searchParams.get("v") || (x.pathname.match(/\/(?:embed|shorts|live)\/([\w-]{6,})/) || [])[1];
+    if (id && /^[\w-]{6,}$/.test(id)) return `https://www.youtube-nocookie.com/embed/${id}?rel=0`;
+    if (list) return `https://www.youtube-nocookie.com/embed/videoseries?list=${encodeURIComponent(list)}&rel=0`;
+  } catch {}
+  return "";
+}
+const label = k => k.label || "ക്ലാസ് " + k.no;
 const fmtDate = d => { if (!d) return ""; const t = new Date(d + "T00:00:00"); return isNaN(t) ? d : t.toLocaleDateString("ml-IN", { day: "numeric", month: "long", year: "numeric" }); };
 
 function viewHome() {
@@ -223,7 +237,7 @@ function viewSubject(id) {
     ${crumbs([["പഠന ഏരിയ", "#/"], [c.name], [b.name]])}
     <h1>${esc(s.name)}</h1>
     <p class="lead">${esc(s.ustad)} · ${esc(b.name)}</p>
-    ${s.playlist ? `<a class="pl" href="${esc(s.playlist)}" target="_blank" rel="noopener"><svg class="ic" width="22" height="22"><use href="#i-yt"/></svg>എല്ലാ ക്ലാസുകളും YouTube-ൽ</a>` : ""}
+    ${ytEmbed(s.playlist) ? `<div class="video"><iframe src="${esc(ytEmbed(s.playlist))}" title="${esc(s.name)} · ${esc(b.name)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>` : ""}
     <div class="grid">
       ${list.length ? list.map(k => `
         <a class="card cls" href="#/c/${esc(k.id)}">
@@ -232,7 +246,7 @@ function viewSubject(id) {
             <span class="chips">${k.notes ? "<span>നോട്ട്</span>" : ""}${k.notes || k.pdf ? "<span>PDF</span>" : ""}${k.quiz ? "<span>Quiz</span>" : ""}${k.youtube ? "<span>വീഡിയോ</span>" : ""}</span></span>
           <svg class="ic" width="18" height="18"><use href="#i-next"/></svg>
         </a>`).join("") : `
-        <div class="card empty"><b>ക്ലാസ് നോട്ടുകൾ ഉടൻ വരും</b>ഇപ്പോൾ ക്ലാസുകൾ YouTube-ൽ കാണാം.</div>`}
+        <div class="card empty"><b>ക്ലാസ് നോട്ടുകൾ ഉടൻ വരും</b>ഇപ്പോൾ ക്ലാസുകൾ മുകളിലെ വീഡിയോയിൽ കാണാം.</div>`}
     </div>`;
 }
 
@@ -240,14 +254,14 @@ async function viewClass(id) {
   const x = CLS[id]; if (!x) return viewHome();
   const { c, b, s, k } = x;
   document.title = `${k.title} · ${s.name} · Alif Laam Meem`;
-  const yt = k.youtube || s.playlist;
+  const embed = ytEmbed(k.youtube) || ytEmbed(s.playlist);
   app.innerHTML = `
     ${crumbs([["പഠന ഏരിയ", "#/"], [b.name], [s.name, "#/s/" + s.id]])}
-    <div class="phead"><b>${esc(c.name)} · ${esc(b.name)}</b><br>${esc(s.name)} · ${esc(s.ustad)} · ക്ലാസ് ${ml(k.no)}</div>
+    <div class="phead"><b>${esc(c.name)} · ${esc(b.name)}</b><br>${esc(s.name)} · ${esc(s.ustad)} · ${esc(label(k))}</div>
     <h1>${esc(k.title)}</h1>
-    <p class="lead">${esc(s.ustad)} · ക്ലാസ് ${ml(k.no)}${k.date ? " · " + esc(fmtDate(k.date)) : ""}</p>
+    <p class="lead">${esc(s.ustad)} · ${esc(label(k))}${k.date ? " · " + esc(fmtDate(k.date)) : ""}</p>
+    ${embed ? `<div class="video noprint"><iframe src="${esc(embed)}" title="${esc(k.title)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>` : ""}
     <div class="actions">
-      <a class="act yt" href="${esc(yt)}" target="_blank" rel="noopener" ${yt ? "" : 'aria-disabled="true"'}><svg class="ic" width="24" height="24"><use href="#i-yt"/></svg>YouTube</a>
       ${k.pdf ? `<a class="act pdf" href="pdf/${esc(k.id)}.pdf" download><svg class="ic" width="22" height="22"><use href="#i-pdf"/></svg>PDF</a>`
               : `<button class="act pdf" id="printBtn" ${k.notes ? "" : 'aria-disabled="true"'}><svg class="ic" width="22" height="22"><use href="#i-pdf"/></svg>PDF</button>`}
       <a class="act qz" href="#/q/${esc(k.id)}" ${k.quiz ? "" : 'aria-disabled="true"'}><svg class="ic" width="22" height="22"><use href="#i-quiz"/></svg>Quiz</a>

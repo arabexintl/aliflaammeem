@@ -32,6 +32,7 @@ window.STUDENT_DATA = {
                 {
                   id: "qn-hadees-1376", no: 1, label: "ഹദീസ് 1",
                   title: "അറിവ്: നന്മയുടെ അടയാളം",
+                  youtube: "https://youtu.be/-mil3_HuTFY",
                   notes: true, pdf: true, quiz: true
                 },
                 {

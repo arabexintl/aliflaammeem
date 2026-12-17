@@ -232,7 +232,7 @@ function viewSubject(id) {
   const x = SUBJ[id]; if (!x) return viewHome();
   const { c, b, s } = x;
   document.title = `${s.name} · ${b.name} · Alif Laam Meem`;
-  const list = [...s.classes].sort((a, z) => z.no - a.no);
+  const list = [...s.classes].sort((a, z) => a.no - z.no);
   app.innerHTML = `
     ${crumbs([["പഠന ഏരിയ", "#/"], [c.name], [b.name]])}
     <h1>${esc(s.name)}</h1>

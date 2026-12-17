@@ -74,6 +74,7 @@ a.card:hover{border-color:var(--sky)}
 .cls .t{flex:1}
 .cls .t b{display:block;font-weight:700;line-height:1.5}
 .cls .t small{color:var(--muted);font-size:.82rem}
+.cls .t small.lbl{display:block;color:var(--deep);font-weight:600;font-size:.78rem}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .chips span{font-size:.72rem;font-weight:600;padding:1px 8px;border-radius:8px;background:var(--tint);color:var(--deep)}
 .empty{text-align:center;color:var(--muted);padding:30px 18px}
@@ -240,10 +241,10 @@ function viewSubject(id) {
     <h1>${esc(s.name)}</h1>
     <p class="lead">${esc(s.ustad)} · ${esc(b.name)}</p>
     <div class="grid">
-      ${list.length ? list.map(k => `
+      ${list.length ? list.map((k, n) => `
         <a class="card cls" href="#/c/${esc(k.id)}">
-          <span class="no">${ml(k.no)}</span>
-          <span class="t"><b>${esc(k.title)}</b>${k.date ? `<small>${esc(fmtDate(k.date))}</small>` : ""}
+          <span class="no">${ml(n + 1)}</span>
+          <span class="t">${k.label ? `<small class="lbl">${esc(k.label)}</small>` : ""}<b>${esc(k.title)}</b>${k.date ? `<small>${esc(fmtDate(k.date))}</small>` : ""}
             <span class="chips">${k.notes ? "<span>നോട്ട്</span>" : ""}${k.notes || k.pdf ? "<span>PDF</span>" : ""}${k.quiz ? "<span>Quiz</span>" : ""}${k.youtube ? "<span>വീഡിയോ</span>" : ""}</span></span>
           <svg class="ic" width="18" height="18"><use href="#i-next"/></svg>
         </a>`).join("") : `

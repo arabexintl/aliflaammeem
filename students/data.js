@@ -4,7 +4,7 @@
   Course → batches → subjects → classes.
   Each class:
     id      unique, used in file names (e.g. "qn-hadees-01")
-    no      order number (used for sorting and the round badge)
+    no      order number (only for sorting; the list shows 1, 2, 3… by position)
     aliases old ids that should still open this class (kept so shared links keep working)
     label   optional text shown instead of "ക്ലാസ് <no>" (e.g. "ഹദീസ് 2")
     title   class topic
@@ -30,13 +30,18 @@ window.STUDENT_DATA = {
               playlist: "https://www.youtube.com/playlist?list=PLVIlzz8YdPoA",
               classes: [
                 {
-                  id: "qn-hadees-1376", no: 1, label: "ഹദീസ് 1",
+                  id: "qn-hadees-ayat", no: 1, label: "ആയത്തുകൾ",
+                  title: "അറിവിന്റെ മഹത്വം: നാല് ആയത്തുകൾ",
+                  notes: true, pdf: true, quiz: true
+                },
+                {
+                  id: "qn-hadees-1376", no: 2, label: "ഹദീസ് 1",
                   title: "അറിവ്: നന്മയുടെ അടയാളം",
                   youtube: "https://youtu.be/-mil3_HuTFY",
                   notes: true, pdf: true, quiz: true
                 },
                 {
-                  id: "qn-hadees-1377", no: 2, label: "ഹദീസ് 2", aliases: ["qn-hadees-01"],
+                  id: "qn-hadees-1377", no: 3, label: "ഹദീസ് 2", aliases: ["qn-hadees-01"],
                   title: "അസൂയ അനുവദനീയമായ രണ്ട് കാര്യങ്ങൾ",
                   youtube: "https://youtu.be/p1ZjE0z7eG4",
                   notes: true, pdf: true, quiz: true

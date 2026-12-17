@@ -26,7 +26,14 @@ window.STUDENT_DATA = {
             {
               id: "qn-hadees", name: "ഹദീസ്", ar: "الحديث", ustad: "സലാഹുദ്ദീൻ അൽ ഹികമി",
               playlist: "https://www.youtube.com/playlist?list=PLVIlzz8YdPoA",
-              classes: []
+              classes: [
+                {
+                  id: "qn-hadees-01", no: 1,
+                  title: "അസൂയ അനുവദനീയമായ രണ്ട് കാര്യങ്ങൾ (ലാ ഹസദ ഇല്ലാ ഫിസ്നതൈൻ)",
+                  youtube: "https://youtu.be/p1ZjE0z7eG4",
+                  notes: true, pdf: true, quiz: true
+                }
+              ]
             },
             {
               id: "qn-aqeedah", name: "അഖീദ", ar: "العقيدة", ustad: "സലാഹുദ്ദീൻ അൽ ഹികമി",
